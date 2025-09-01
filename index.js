@@ -1,0 +1,30 @@
+const express = require("express");
+const app = express();
+
+app.get("/", (req, res) => {
+  res.send("My New App!");
+});
+
+// Simulating a simple API
+app.get('/api/heroes', (req, res) => {
+  res.send(['Superman', 'Iron Man', 'Batman', 'Hulk']);
+});
+
+// Express Route Parameters
+app.get("/api/heroes/:id", (req, res) => {
+  res.send(req.params.id);
+});
+
+// Multi Params
+app.get('/api/heroes/:title/:publisher', (req, res) => {
+    res.send(req.params);
+})
+
+// Query Parameters
+app.get('/api/heroes/:title/:publisher', (req, res) => {
+    res.send([req.params, req.query]);
+})
+
+app.listen(3000, () => {
+  console.log("Server is running on http://localhost:3000");
+});
